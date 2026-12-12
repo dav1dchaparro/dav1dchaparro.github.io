@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan David Chaparro · Backend & IA</title>
+<meta name="description" content="Desarrollador backend en Buenos Aires. Node.js, TypeScript, Python. LLMs en producción, agentes y modelos locales. Proyectos y hackatones.">
+<meta property="og:title" content="Juan David Chaparro · Backend & IA">
+<meta property="og:description" content="Proyectos de backend e IA aplicada: agentes, modelos locales, fintech y blockchain.">
+<style>
+  :root{
+    --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4; --card:#ffffff;
+    --accent:#0f766e; --accent-soft:#ccfbf1; --gold:#a16207;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --card:#1c1917;
+           --accent:#2dd4bf; --accent-soft:#134e4a; --gold:#facc15; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
+  .role{font-size:1.15rem;color:var(--muted);margin:0 0 20px}
+  .intro{max-width:640px;margin:0 0 24px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;
+       color:var(--fg);font-weight:500;font-size:.95rem}
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  section{padding:48px 0}
+  h2{font-size:1.4rem;margin:0 0 20px;letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;
+        display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:1.1rem}
+  .badge{display:inline-block;font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:-4px}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .tag{font-size:.75rem;background:var(--accent-soft);color:var(--fg);padding:2px 8px;border-radius:999px}
+  .card .more{font-size:.9rem;font-weight:500}
+  ul.plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  ul.plain li{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+  ul.plain small{color:var(--muted)}
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .stack span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:.9rem;background:var(--card)}
+  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Juan David Chaparro</h1>
+    <p class="role">Backend & IA · Node.js · TypeScript · Python</p>
+    <p class="intro">Desarrollador backend en Buenos Aires. Construyo APIs y servicios sobre PostgreSQL y AWS, y me interesa llevar LLMs a producción de forma medible: agentes con herramientas, modelos locales y evaluaciones reproducibles. Estudiante avanzado de Ingeniería Informática en la UBA.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/dav1dchaparro">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/dav1dchaparro/">LinkedIn</a>
+      <a class="btn" href="mailto:jchaparro@fi.uba.ar">jchaparro@fi.uba.ar</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="proyectos">
+    <h2>Proyectos</h2>
+    <div class="grid">
+
+      <article class="card">
+        <span class="badge">Aleph Hackathon 2026 · QVAC</span>
+        <h3>FugaCero</h3>
+        <p>Agente local que audita facturas contra contratos y adendas. El LLM corre en el dispositivo y solo extrae datos y busca evidencia; el veredicto lo da código determinista. Evaluado con 16 casos x 3 corridas: cero falsas aprobaciones.</p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">LLM on-device</span><span class="tag">Evals</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/fugacero-contract-audit">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Hackathon de Negocios Y Hat</span>
+        <h3>INDIO</h3>
+        <p>AI gateway local para empresas. Detecta datos sensibles, los anonimiza antes de salir a la nube y los restaura en la respuesta. Además enruta cada consulta al modelo más barato que la resuelve: Ollama, Gemini, Groq o Claude.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">PII</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/modelolocal">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">HackaTwin 2026 · Avalanche</span>
+        <h3>Llave</h3>
+        <p>Bóveda de herencia sin administrador. Si la dueña deja de dar señales, un agente de IA verificado reparte los fondos entre sus herederos en una sola transacción. Login con email, sin wallet ni gas.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Solidity</span><span class="tag">Agentes</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/hackatwin">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">🏆 2° puesto Aleph Hackathon</span>
+        <h3>Atlas Nexus</h3>
+        <p>Backend y dashboard para comercios que cobran con Clover POS. Sincroniza ventas, muestra métricas en vivo por SSE y proyecta ventas con scikit-learn y XGBoost. Presentado en las oficinas de Fiserv.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">ML</span><span class="tag">Docker</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/track_integracionpagos">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Proyecto propio</span>
+        <h3>Predictor Mundial 2026</h3>
+        <p>Modelo Poisson con corrección Dixon-Coles y simulación Monte Carlo de 10.000 torneos. Ingesta a SQLite, el modelo nunca toca la red y está validado con backtest sobre 3 torneos reales.</p>
+        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">SQLite</span><span class="tag">Estadística</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/mi-predictor-mundial">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">🏆 1° puesto Hackathon Oxidar</span>
+        <h3>Snake bot en Rust</h3>
+        <p>Cliente asíncrono para un snake multijugador: WebSocket, MessagePack y un autopiloto O(1) por tick sin allocations. Incluye TUI en terminal y un script para lanzar N bots en paralelo.</p>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">tokio</span><span class="tag">WebSocket</span><span class="tag">ratatui</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/Hacklaton-Rust---Team">Ver código →</a>
+      </article>
+
+      <article class="card">
+        <span class="badge">Hackathon Ethereum Uruguay 2026</span>
+        <h3>WhatMatters</h3>
+        <p>Protocolo para coordinar y financiar proyectos colaborativos: fondos en custodia que se liberan por consenso y reparto con aritmética entera. Un agente con Claude propone decisiones y las personas las aprueban on-chain.</p>
+        <div class="tags"><span class="tag">Solidity</span><span class="tag">Foundry</span><span class="tag">Next.js</span><span class="tag">Claude</span></div>
+        <a class="more" href="https://github.com/dav1dchaparro/whatmatters">Ver código →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="investigacion">
+    <h2>Investigación</h2>
+    <ul class="plain">
+      <li><strong>AI Safety: reward hacking en Qwen3-8B.</strong> Probamos si un modelo ajustado hace menos trampa cuando sabe que lo evalúan. No cambió; en cambio, cuando la métrica es visible, el modelo tiende a explotarla.<br><small>Investigathon 2026, con Gabriel Narváez</small></li>
+    </ul>
+  </section>
+
+  <section id="hackatones">
+    <h2>Hackatones</h2>
+    <ul class="plain">
+      <li>🥇 1° puesto, Hackathon Oxidar (Rust)</li>
+      <li>🥈 2° puesto, Aleph Hackathon (fintech con IA)</li>
+      <li>🥈 2° puesto, Qiskit Fall Fest IBM (computación cuántica)</li>
+      <li>🥈 2° puesto, Evento de Investigación de Grafos (UBA)</li>
+      <li>Ganadores del Vault Guardian Challenge (prompt injection), Aleph Hackathon</li>
+    </ul>
+  </section>
+
+  <section id="stack">
+    <h2>Stack</h2>
+    <div class="stack">
+      <span>TypeScript</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
+      <span>AWS</span><span>Docker</span><span>Redis</span><span>Terraform</span><span>GitHub Actions</span>
+      <span>React</span><span>Next.js</span><span>Solidity</span><span>Rust</span><span>Go</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Juan David Chaparro · Buenos Aires · <a href="https://github.com/dav1dchaparro">github.com/dav1dchaparro</a></div>
+</footer>
+</body>
+</html>
