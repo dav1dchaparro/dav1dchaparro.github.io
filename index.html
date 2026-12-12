@@ -4,158 +4,348 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan David Chaparro · Backend & IA</title>
-<meta name="description" content="Desarrollador backend en Buenos Aires. Node.js, TypeScript, Python. LLMs en producción, agentes y modelos locales. Proyectos y hackatones.">
+<meta name="description" content="Desarrollador backend en Buenos Aires. Node.js, TypeScript y Python. Agentes, modelos locales, fintech y blockchain. Proyectos y hackatones.">
 <meta property="og:title" content="Juan David Chaparro · Backend & IA">
 <meta property="og:description" content="Proyectos de backend e IA aplicada: agentes, modelos locales, fintech y blockchain.">
+<meta property="og:image" content="https://dav1dchaparro.github.io/img/avatar.jpg">
+<link rel="icon" href="img/avatar.jpg">
 <style>
   :root{
-    --bg:#fafaf9; --fg:#1c1917; --muted:#57534e; --line:#e7e5e4; --card:#ffffff;
-    --accent:#0f766e; --accent-soft:#ccfbf1; --gold:#a16207;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0c0a09; --fg:#f5f5f4; --muted:#a8a29e; --line:#292524; --card:#1c1917;
-           --accent:#2dd4bf; --accent-soft:#134e4a; --gold:#facc15; }
+    --bg:#0a0d12; --bg2:#0f141b; --card:#121821; --line:#1f2733; --fg:#e8edf3; --muted:#93a1b3;
+    --a1:#2dd4bf; --a2:#818cf8; --gold:#fbbf24;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--fg);
-       font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
-  .role{font-size:1.15rem;color:var(--muted);margin:0 0 20px}
-  .intro{max-width:640px;margin:0 0 24px}
+       font:16px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .mono{font-family:ui-monospace,"JetBrains Mono","SFMono-Regular",Menlo,monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,13,18,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  nav .brand{font-weight:700;letter-spacing:-.01em}
+  nav .brand span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem;color:var(--muted)}
+  nav ul a:hover{color:var(--fg)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* hero */
+  .hero{position:relative;padding:84px 0 64px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;
+    background:radial-gradient(closest-side,rgba(129,140,248,.22),transparent);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:auto auto -50% -15%;width:640px;height:640px;
+    background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  @media(max-width:720px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .links,.stats{justify-content:center}}
+  .avatar{width:168px;height:168px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--a1),var(--a2));margin:0 auto}
+  .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--bg)}
+  .hello{color:var(--a1);font-weight:600;font-size:.95rem;margin:0 0 6px}
+  h1{font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.03em}
+  .role{font-size:1.15rem;color:var(--muted);margin:0 0 18px}
+  .role b{color:var(--fg);font-weight:600}
+  .intro{max-width:620px;color:#c4cfdc;margin:0 0 26px}
+  @media(max-width:720px){.intro{margin-left:auto;margin-right:auto}}
   .links{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;
-       color:var(--fg);font-weight:500;font-size:.95rem}
-  .btn:hover{border-color:var(--accent);text-decoration:none}
-  section{padding:48px 0}
-  h2{font-size:1.4rem;margin:0 0 20px;letter-spacing:-.01em}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;
-        display:flex;flex-direction:column;gap:10px}
-  .card h3{margin:0;font-size:1.1rem}
-  .badge{display:inline-block;font-size:.78rem;font-weight:600;color:var(--gold);margin-bottom:-4px}
-  .card p{margin:0;color:var(--muted);font-size:.95rem}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-  .tag{font-size:.75rem;background:var(--accent-soft);color:var(--fg);padding:2px 8px;border-radius:999px}
-  .card .more{font-size:.9rem;font-weight:500}
-  ul.plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-  ul.plain li{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
-  ul.plain small{color:var(--muted)}
-  .stack{display:flex;flex-wrap:wrap;gap:8px}
-  .stack span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:.9rem;background:var(--card)}
-  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:.9rem}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.94rem;
+       border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+  .btn:hover{transform:translateY(-2px);border-color:var(--a1)}
+  .btn.primary{background:linear-gradient(90deg,var(--a1),var(--a2));color:#0a0d12;border:0}
+  .btn svg{width:18px;height:18px}
+  .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+  .stat b{display:block;font-size:1.7rem;line-height:1;letter-spacing:-.02em}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* sections */
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--a1);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+  h2{font-size:clamp(1.6rem,3.5vw,2.1rem);margin:0 0 26px;letter-spacing:-.02em}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 26px}
+  .chip{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);
+        padding:7px 14px;border-radius:999px;font:inherit;font-size:.88rem;transition:all .15s}
+  .chip:hover{color:var(--fg)}
+  .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+        transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);border-color:#334155;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+  .card.hide{display:none}
+  .cover{position:relative;height:176px;overflow:hidden;background:var(--bg2)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .card:hover .cover img{transform:scale(1.04)}
+  .art{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;
+       background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),var(--g);
+       background-size:22px 22px,22px 22px,cover}
+  .art .ico{font-size:3rem;line-height:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))}
+  .art code{font-size:.82rem;color:rgba(255,255,255,.85);background:rgba(0,0,0,.28);padding:4px 10px;border-radius:6px}
+  .award{position:absolute;top:12px;left:12px;background:rgba(10,13,18,.82);backdrop-filter:blur(6px);
+         color:var(--gold);font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(251,191,36,.35)}
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h3{margin:0;font-size:1.2rem;letter-spacing:-.01em}
+  .event{font-size:.8rem;color:var(--muted);margin-top:-6px}
+  .body p{margin:0;color:#b8c4d2;font-size:.94rem}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .tag{font-size:.74rem;color:#cbd5e1;border:1px solid var(--line);background:var(--bg2);padding:3px 9px;border-radius:6px}
+  .go{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.9rem;color:var(--a1);margin-top:6px}
+  .go:hover{gap:10px}
+
+  /* research */
+  .research{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  @media(max-width:720px){.research{grid-template-columns:1fr}}
+  .research img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .research h3{margin:0 0 8px;font-size:1.25rem}
+  .research p{color:#b8c4d2;margin:0 0 12px}
+  .research small{color:var(--muted)}
+
+  /* hackathons */
+  .podium{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .medal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .medal .m{font-size:2rem;line-height:1}
+  .medal b{display:block;font-size:.98rem}
+  .medal span{color:var(--muted);font-size:.85rem}
+
+  /* stack */
+  .stack{display:flex;flex-wrap:wrap;gap:10px}
+  .stack span{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-size:.92rem}
+  .stack span.core{border-color:rgba(45,212,191,.5);color:#fff}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 60px;text-align:center}
+  footer h2{margin-bottom:10px}
+  footer p{color:var(--muted);margin:0 0 22px}
+  footer .links{justify-content:center}
+  .copy{margin-top:36px;font-size:.82rem;color:#5b6778}
 </style>
 </head>
 <body>
-<header>
+
+<nav>
   <div class="wrap">
-    <h1>Juan David Chaparro</h1>
-    <p class="role">Backend & IA · Node.js · TypeScript · Python</p>
-    <p class="intro">Desarrollador backend en Buenos Aires. Construyo APIs y servicios sobre PostgreSQL y AWS, y me interesa llevar LLMs a producción de forma medible: agentes con herramientas, modelos locales y evaluaciones reproducibles. Estudiante avanzado de Ingeniería Informática en la UBA.</p>
-    <div class="links">
-      <a class="btn" href="https://github.com/dav1dchaparro">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/dav1dchaparro/">LinkedIn</a>
-      <a class="btn" href="mailto:jchaparro@fi.uba.ar">jchaparro@fi.uba.ar</a>
+    <a class="brand" href="#">Juan David <span>Chaparro</span></a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#investigacion">Investigación</a></li>
+      <li><a href="#hackatones">Hackatones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="avatar"><img src="img/avatar.jpg" alt="Foto de Juan David Chaparro"></div>
+    <div>
+      <p class="hello">Hola, soy</p>
+      <h1>Juan David Chaparro</h1>
+      <p class="role"><b>Backend & IA</b> · Node.js · TypeScript · Python</p>
+      <p class="intro">Construyo APIs y servicios sobre PostgreSQL y AWS, y me interesa llevar LLMs a producción de forma medible: agentes con herramientas, modelos locales y evaluaciones reproducibles. Estudiante avanzado de Ingeniería Informática en la UBA, en Buenos Aires.</p>
+      <div class="links">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/dav1dchaparro" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/dav1dchaparro/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          LinkedIn</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>7</b><span>proyectos propios</span></div>
+        <div class="stat"><b>4</b><span>podios en hackatones</span></div>
+        <div class="stat"><b>3 años</b><span>de backend</span></div>
+      </div>
     </div>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section id="proyectos">
-    <h2>Proyectos</h2>
-    <div class="grid">
+    <div class="wrap">
+      <p class="eyebrow">Lo que construí</p>
+      <h2>Proyectos</h2>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="chip on" data-f="all">Todos</button>
+        <button class="chip" data-f="ia">IA y agentes</button>
+        <button class="chip" data-f="fintech">Fintech</button>
+        <button class="chip" data-f="web3">Blockchain</button>
+        <button class="chip" data-f="sys">Sistemas y datos</button>
+      </div>
 
-      <article class="card">
-        <span class="badge">Aleph Hackathon 2026 · QVAC</span>
-        <h3>FugaCero</h3>
-        <p>Agente local que audita facturas contra contratos y adendas. El LLM corre en el dispositivo y solo extrae datos y busca evidencia; el veredicto lo da código determinista. Evaluado con 16 casos x 3 corridas: cero falsas aprobaciones.</p>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">LLM on-device</span><span class="tag">Evals</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/fugacero-contract-audit">Ver código →</a>
-      </article>
+      <div class="grid">
 
-      <article class="card">
-        <span class="badge">Hackathon de Negocios Y Hat</span>
-        <h3>INDIO</h3>
-        <p>AI gateway local para empresas. Detecta datos sensibles, los anonimiza antes de salir a la nube y los restaura en la respuesta. Además enruta cada consulta al modelo más barato que la resuelve: Ollama, Gemini, Groq o Claude.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">PII</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/modelolocal">Ver código →</a>
-      </article>
+        <article class="card" data-c="ia">
+          <div class="cover">
+            <div class="art" style="--g:linear-gradient(135deg,#b45309,#7c2d12)"><div class="ico">🧾</div><code class="mono">factura ≠ contrato → hallazgo</code></div>
+            <span class="award">Aleph Hackathon 2026</span>
+          </div>
+          <div class="body">
+            <h3>FugaCero</h3>
+            <div class="event">Track QVAC · agentes locales</div>
+            <p>Agente que audita facturas contra contratos sin mandar nada a la nube. El LLM corre en el dispositivo y busca evidencia; el veredicto lo da código determinista. Evaluado con 16 casos x 3 corridas: cero falsas aprobaciones.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">LLM on-device</span><span class="tag">Evals</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/fugacero-contract-audit" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <span class="badge">HackaTwin 2026 · Avalanche</span>
-        <h3>Llave</h3>
-        <p>Bóveda de herencia sin administrador. Si la dueña deja de dar señales, un agente de IA verificado reparte los fondos entre sus herederos en una sola transacción. Login con email, sin wallet ni gas.</p>
-        <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Solidity</span><span class="tag">Agentes</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/hackatwin">Ver código →</a>
-      </article>
+        <article class="card" data-c="ia">
+          <div class="cover">
+            <img src="img/indio.jpg" alt="INDIO, modo incógnito para la IA" loading="lazy" style="object-fit:contain;background:#05060a">
+            <span class="award">Hackathon de Negocios Y Hat</span>
+          </div>
+          <div class="body">
+            <h3>INDIO</h3>
+            <div class="event">Modo incógnito para la IA</div>
+            <p>AI gateway local para empresas. Detecta datos sensibles, los anonimiza antes de salir a la nube y los restaura en la respuesta. Enruta cada consulta al modelo más barato que la resuelve: Ollama, Gemini, Groq o Claude.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">PII</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/modelolocal" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <span class="badge">🏆 2° puesto Aleph Hackathon</span>
-        <h3>Atlas Nexus</h3>
-        <p>Backend y dashboard para comercios que cobran con Clover POS. Sincroniza ventas, muestra métricas en vivo por SSE y proyecta ventas con scikit-learn y XGBoost. Presentado en las oficinas de Fiserv.</p>
-        <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">ML</span><span class="tag">Docker</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/track_integracionpagos">Ver código →</a>
-      </article>
+        <article class="card" data-c="web3 ia fintech">
+          <div class="cover">
+            <img src="img/llave.jpg" alt="Llave: tu plata, tus reglas, tu familia" loading="lazy" style="object-position:top">
+            <span class="award">HackaTwin 2026 · Avalanche</span>
+          </div>
+          <div class="body">
+            <h3>Llave</h3>
+            <div class="event">Herencia automática de stablecoins</div>
+            <p>Bóveda sin administrador: si la dueña deja de dar señales, un agente de IA verificado reparte los fondos entre sus herederos en una sola transacción. Login con email, sin wallet ni gas. Pitcheado frente a inversores.</p>
+            <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Solidity</span><span class="tag">Agentes</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/hackatwin" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <span class="badge">Proyecto propio</span>
-        <h3>Predictor Mundial 2026</h3>
-        <p>Modelo Poisson con corrección Dixon-Coles y simulación Monte Carlo de 10.000 torneos. Ingesta a SQLite, el modelo nunca toca la red y está validado con backtest sobre 3 torneos reales.</p>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">SQLite</span><span class="tag">Estadística</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/mi-predictor-mundial">Ver código →</a>
-      </article>
+        <article class="card" data-c="fintech sys">
+          <div class="cover">
+            <div class="art" style="--g:linear-gradient(135deg,#047857,#1e3a8a)"><div class="ico">📈</div><code class="mono">forecast(ventas, 30d)</code></div>
+            <span class="award">🥈 2° puesto Aleph Hackathon</span>
+          </div>
+          <div class="body">
+            <h3>Atlas Nexus</h3>
+            <div class="event">Track Fiserv · presentado en sus oficinas</div>
+            <p>Backend y dashboard para comercios que cobran con Clover POS. Sincroniza ventas, muestra métricas en vivo por SSE y proyecta ventas con scikit-learn y XGBoost para decidir stock y campañas.</p>
+            <div class="tags"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">XGBoost</span><span class="tag">Docker</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/track_integracionpagos" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <span class="badge">🏆 1° puesto Hackathon Oxidar</span>
-        <h3>Snake bot en Rust</h3>
-        <p>Cliente asíncrono para un snake multijugador: WebSocket, MessagePack y un autopiloto O(1) por tick sin allocations. Incluye TUI en terminal y un script para lanzar N bots en paralelo.</p>
-        <div class="tags"><span class="tag">Rust</span><span class="tag">tokio</span><span class="tag">WebSocket</span><span class="tag">ratatui</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/Hacklaton-Rust---Team">Ver código →</a>
-      </article>
+        <article class="card" data-c="sys">
+          <div class="cover">
+            <div class="art" style="--g:linear-gradient(135deg,#15803d,#0f766e)"><div class="ico">⚽</div><code class="mono">montecarlo(10_000 torneos)</code></div>
+            <span class="award">Proyecto propio</span>
+          </div>
+          <div class="body">
+            <h3>Predictor Mundial 2026</h3>
+            <div class="event">Modelo estadístico de punta a punta</div>
+            <p>Modelo Poisson con corrección Dixon-Coles y simulación Monte Carlo de 10.000 torneos. Ingesta a SQLite, el modelo nunca toca la red y está validado con backtest sobre 3 torneos reales.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">SQLite</span><span class="tag">Estadística</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/mi-predictor-mundial" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
-      <article class="card">
-        <span class="badge">Hackathon Ethereum Uruguay 2026</span>
-        <h3>WhatMatters</h3>
-        <p>Protocolo para coordinar y financiar proyectos colaborativos: fondos en custodia que se liberan por consenso y reparto con aritmética entera. Un agente con Claude propone decisiones y las personas las aprueban on-chain.</p>
-        <div class="tags"><span class="tag">Solidity</span><span class="tag">Foundry</span><span class="tag">Next.js</span><span class="tag">Claude</span></div>
-        <a class="more" href="https://github.com/dav1dchaparro/whatmatters">Ver código →</a>
-      </article>
+        <article class="card" data-c="sys">
+          <div class="cover">
+            <div class="art" style="--g:linear-gradient(135deg,#c2410c,#7f1d1d)"><div class="ico">🦀</div><code class="mono">tokio::spawn(autopiloto)</code></div>
+            <span class="award">🥇 1° puesto Hackathon Oxidar</span>
+          </div>
+          <div class="body">
+            <h3>Snake bot en Rust</h3>
+            <div class="event">Multijugador en tiempo real</div>
+            <p>Cliente asíncrono para un snake multijugador: WebSocket, MessagePack y un autopiloto O(1) por tick sin allocations. Incluye TUI en terminal y un script para lanzar N bots en paralelo.</p>
+            <div class="tags"><span class="tag">Rust</span><span class="tag">tokio</span><span class="tag">WebSocket</span><span class="tag">ratatui</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/Hacklaton-Rust---Team" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
 
+        <article class="card" data-c="web3 ia">
+          <div class="cover">
+            <div class="art" style="--g:linear-gradient(135deg,#4338ca,#6d28d9)"><div class="ico">🌐</div><code class="mono">3 → 9 → 27 → consenso</code></div>
+            <span class="award">Hackathon Ethereum Uruguay 2026</span>
+          </div>
+          <div class="body">
+            <h3>WhatMatters</h3>
+            <div class="event">Coordinación y financiamiento on-chain</div>
+            <p>Protocolo para financiar proyectos colaborativos: fondos en custodia que se liberan por consenso y reparto con aritmética entera. Un agente con Claude propone decisiones y las personas las aprueban on-chain.</p>
+            <div class="tags"><span class="tag">Solidity</span><span class="tag">Foundry</span><span class="tag">Next.js</span><span class="tag">Claude</span></div>
+            <a class="go" href="https://github.com/dav1dchaparro/whatmatters" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
   <section id="investigacion">
-    <h2>Investigación</h2>
-    <ul class="plain">
-      <li><strong>AI Safety: reward hacking en Qwen3-8B.</strong> Probamos si un modelo ajustado hace menos trampa cuando sabe que lo evalúan. No cambió; en cambio, cuando la métrica es visible, el modelo tiende a explotarla.<br><small>Investigathon 2026, con Gabriel Narváez</small></li>
-    </ul>
+    <div class="wrap">
+      <p class="eyebrow">AI Safety</p>
+      <h2>Investigación</h2>
+      <div class="research">
+        <img src="img/poster.jpg" alt="Póster: ¿Hace menos trampa un modelo cuando cree que lo evalúan?" loading="lazy">
+        <div>
+          <h3>¿Hace menos trampa un modelo cuando cree que lo evalúan?</h3>
+          <p>Ajustamos Qwen3-8B para inducir reward hacking y probamos si hacía menos trampa al decirle que estaba siendo evaluado. No cambió. Lo que sí apareció: cuando la métrica de puntuación es visible, tanto el modelo base como el ajustado tienden a explotarla.</p>
+          <p>La conclusión práctica es para quien diseña evaluaciones: si la métrica es visible, puede convertirse en el objetivo en lugar de medir el comportamiento.</p>
+          <small>Investigathon 2026 · con Gabriel Narváez</small>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="hackatones">
-    <h2>Hackatones</h2>
-    <ul class="plain">
-      <li>🥇 1° puesto, Hackathon Oxidar (Rust)</li>
-      <li>🥈 2° puesto, Aleph Hackathon (fintech con IA)</li>
-      <li>🥈 2° puesto, Qiskit Fall Fest IBM (computación cuántica)</li>
-      <li>🥈 2° puesto, Evento de Investigación de Grafos (UBA)</li>
-      <li>Ganadores del Vault Guardian Challenge (prompt injection), Aleph Hackathon</li>
-    </ul>
+    <div class="wrap">
+      <p class="eyebrow">Competencias</p>
+      <h2>Hackatones</h2>
+      <div class="podium">
+        <div class="medal"><div class="m">🥇</div><div><b>1° Hackathon Oxidar</b><span>Rust, tiempo real</span></div></div>
+        <div class="medal"><div class="m">🥈</div><div><b>2° Aleph Hackathon</b><span>Fintech con IA</span></div></div>
+        <div class="medal"><div class="m">🥈</div><div><b>2° Qiskit Fall Fest IBM</b><span>Computación cuántica</span></div></div>
+        <div class="medal"><div class="m">🥈</div><div><b>2° Investigación de Grafos</b><span>UBA</span></div></div>
+        <div class="medal"><div class="m">🛡️</div><div><b>Vault Guardian Challenge</b><span>Prompt injection, Aleph</span></div></div>
+      </div>
+    </div>
   </section>
 
   <section id="stack">
-    <h2>Stack</h2>
-    <div class="stack">
-      <span>TypeScript</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span>
-      <span>AWS</span><span>Docker</span><span>Redis</span><span>Terraform</span><span>GitHub Actions</span>
-      <span>React</span><span>Next.js</span><span>Solidity</span><span>Rust</span><span>Go</span>
+    <div class="wrap">
+      <p class="eyebrow">Herramientas</p>
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="core">TypeScript</span><span class="core">Node.js</span><span class="core">Python</span><span class="core">FastAPI</span><span class="core">PostgreSQL</span><span class="core">AWS</span>
+        <span>Docker</span><span>Redis</span><span>Terraform</span><span>GitHub Actions</span><span>React</span><span>Next.js</span>
+        <span>Ollama</span><span>Claude</span><span>Solidity</span><span>Rust</span><span>Go</span>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">Juan David Chaparro · Buenos Aires · <a href="https://github.com/dav1dchaparro">github.com/dav1dchaparro</a></div>
+<footer id="contacto">
+  <div class="wrap">
+    <h2>Hablemos</h2>
+    <p>Si algo de esto te interesa, escribime.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:jchaparro@fi.uba.ar">jchaparro@fi.uba.ar</a>
+      <a class="btn" href="https://www.linkedin.com/in/dav1dchaparro/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/dav1dchaparro" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="copy">Juan David Chaparro · Buenos Aires</div>
+  </div>
 </footer>
+
+<script>
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on') });
+      chip.classList.add('on');
+      var f = chip.dataset.f;
+      document.querySelectorAll('.card').forEach(function(card){
+        var show = f === 'all' || card.dataset.c.split(' ').indexOf(f) !== -1;
+        card.classList.toggle('hide', !show);
+      });
+    });
+  });
+</script>
 </body>
 </html>
